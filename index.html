@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ENFFZ PAINEL | FREE FIRE</title>
+
+<style>
+
+body{
+    margin:0;
+    background:linear-gradient(180deg,#000,#001a2d);
+    font-family:Arial, sans-serif;
+    color:white;
+}
+
+/* Container */
+.container{
+    max-width:400px;
+    margin:auto;
+    padding:20px;
+}
+
+/* Cartão */
+.card{
+    background:rgba(0,15,30,0.9);
+    border:2px solid #00ffff;
+    border-radius:15px;
+    padding:15px;
+    margin-bottom:15px;
+    box-shadow:0 0 15px #00ffff;
+}
+
+/* Título */
+.title{
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+/* Botão */
+.toggle{
+    width:100%;
+    padding:12px;
+    background:#00ffff;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    color:#000;
+}
+
+.toggle.off{
+    background:#444;
+    color:white;
+}
+
+/* Slider */
+.slider{
+    width:100%;
+}
+
+/* Rodapé */
+.footer{
+    text-align:center;
+    margin-top:20px;
+    font-size:13px;
+    color:#aaa;
+}
+
+.status{
+    text-align:center;
+    margin-top:15px;
+    color:#00ffff;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- AIMBOT -->
+<div class="card">
+    <div class="title">🎯 Aimbot</div>
+    <input type="range" min="0" max="100" value="50" id="aim" class="slider">
+    <p>Valor: <span id="aimv">50</span>%</p>
+</div>
+
+<!-- ESP -->
+<div class="card">
+    <div class="title">👁 ESP</div>
+    <button class="toggle" onclick="toggle(this)">ON</button>
+</div>
+
+<!-- NO RECOIL -->
+<div class="card">
+    <div class="title">🔥 No Recoil</div>
+    <button class="toggle" onclick="toggle(this)">ON</button>
+</div>
+
+<!-- AIM LOCK -->
+<div class="card">
+    <div class="title">🔒 Aim Lock</div>
+    <button class="toggle" onclick="toggle(this)">ON</button>
+</div>
+
+<!-- FOV -->
+<div class="card">
+    <div class="title">🛰 Aim FOV</div>
+    <input type="range" min="0" max="360" value="180" id="fov" class="slider">
+    <p><span id="fovv">180</span>°</p>
+</div>
+
+<!-- EXTRAS -->
+<div class="card">
+    <div class="title">⚙ Funções Extras</div>
+
+    <button class="toggle" onclick="toggle(this)">Grudar Full HS Cabeça</button><br><br>
+    <button class="toggle" onclick="toggle(this)">Puxar p/ Cabeça ao Atirar</button><br><br>
+    <button class="toggle" onclick="toggle(this)">Parar de Pinar</button><br><br>
+    <button class="toggle" onclick="toggle(this)">Tiros Reto</button><br><br>
+    <button class="toggle" onclick="toggle(this)">Injetar Headtrick</button><br><br>
+    <button class="toggle" onclick="toggle(this)">Aimbot Lite</button><br><br>
+    <button class="toggle" onclick="toggle(this)">Exibir Círculo FOV</button><br><br>
+    <button class="toggle" onclick="toggle(this)">Config iPhone Full Capa</button>
+
+</div>
+
+<!-- ATIVAR -->
+<div class="card">
+    <button class="toggle" onclick="ativar()">ATIVAR SISTEMA</button>
+
+    <div class="status" id="status"></div>
+</div>
+
+<div class="footer">
+Produção: ENFFZ © 2026
+</div>
+
+</div>
+
+<script>
+
+// Sliders
+const aim = document.getElementById("aim");
+const aimv = document.getElementById("aimv");
+
+aim.oninput = ()=> aimv.innerText = aim.value;
+
+const fov = document.getElementById("fov");
+const fovv = document.getElementById("fovv");
+
+fov.oninput = ()=> fovv.innerText = fov.value;
+
+// Toggle
+function toggle(btn){
+
+    if(btn.classList.contains("off")){
+        btn.classList.remove("off");
+        btn.innerText="ON";
+    }else{
+        btn.classList.add("off");
+        btn.innerText="OFF";
+    }
+}
+
+// Ativar
+function ativar(){
+
+    document.getElementById("status").innerHTML = `
+    ⚡ SISTEMA ATIVO ⚡<br><br>
+    Aimbot: ${aim.value}%<br>
+    FOV: ${fov.value}°
+    `;
+}
+
+</script>
+
+</body>
+</html>
